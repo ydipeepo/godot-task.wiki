@@ -672,7 +672,7 @@
 
 ## デッドロックモニタによる監視
 
-プロジェクト設定でデッドロックモニタ (`xdut/task/orphan_monitor/enabled`) が有効になっている場合、<br />
+プロジェクト設定でデッドロックモニタ (`xdut/task/deadlock_monitor/enabled`) が有効になっている場合、<br />
 `_name` で終わるメソッドを除き、作成された `Task` は、`Callable` や `Signal` が無効になったとき<br />
 その `Task` がまだ完了していなければ自動的にキャンセルされます。
 
