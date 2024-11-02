@@ -1,1 +1,11 @@
-Welcome to the xdut-task wiki!
+将来決まる値を共通のインターフェイスを通して扱うためのクラスセットを含んだ、非同期的スクリプティングを補助するためのアドオンです。
+
+<br />
+
+## クラス
+
+XDUT Task は以下のクラスを定義します。
+
+* [Task](./Task-クラス)
+* [Cancel](./Cancel-クラス)
+* [Awaitable](./Awaitable-クラス)
