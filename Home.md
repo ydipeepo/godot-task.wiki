@@ -4,8 +4,8 @@
 
 XDUT Task は以下のクラスを定義します。
 
-* [Task](./Task-クラス)
-* [Cancel](./Cancel-クラス)
-* [Awaitable](./Awaitable-クラス)
+* [`Task`](./task-クラス)
+* [`Cancel`](./cancel-クラス)
+* [`Awaitable`](./awaitable-クラス)
 
 <br />
