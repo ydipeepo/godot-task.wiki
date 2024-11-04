@@ -70,7 +70,7 @@
 ### `create`
 <sup>`() -> Cancel`</sup> <sup>**static**</sup>
 
-キャンセルされていない [Cancel] を作成します。
+キャンセルされていない `Cancel` を作成します。
 
 <br />
 
