@@ -14,6 +14,7 @@
 
 **[メソッド](#メソッド)**
 
+* [`create`](#create) <sup>**static**</sup>
 * [`canceled`](#canceled) <sup>**static**</sup>
 * [`deferred`](#deferred) <sup>**static**</sup>
 * [`timeout`](#timeout) <sup>**static**</sup>
@@ -63,6 +64,13 @@
 ## メソッド
 
 `Cancel` は以下のメソッドを公開します。
+
+<br />
+
+### `create`
+<sup>`() -> Cancel`</sup> <sup>**static**</sup>
+
+キャンセルされていない [Cancel] を作成します。
 
 <br />
 
