@@ -19,6 +19,8 @@
 * [`from`](#from) <sup>**static**</sup>
 * [`from_method`](#from_method) <sup>**static**</sup>
 * [`from_method_name`](#from_method_name) <sup>**static**</sup>
+* [`from_bound_method`](#from_bound_method) <sup>**static**</sup>
+* [`from_bound_method_name`](#from_bound_method_name) <sup>**static**</sup>
 * [`from_callback`](#from_callback) <sup>**static**</sup>
 * [`from_callback_name`](#from_callback_name) <sup>**static**</sup>
 * [`from_signal`](#from_signal) <sup>**static**</sup>
@@ -34,9 +36,12 @@
 * [`delay_msec`](#delay_msec) <sup>**static**</sup>
 * [`delay_usec`](#delay_usec) <sup>**static**</sup>
 * [`all`](#all) <sup>**static**</sup>
+* [`all_count`](#all_count) <sup>**static**</sup>
 * [`all_settled`](#all_settled) <sup>**static**</sup>
 * [`any`](#any) <sup>**static**</sup>
+* [`any_index`](#any_index) <sup>**static**</sup>
 * [`race`](#race) <sup>**static**</sup>
+* [`load`](#load) <sup>**static**</sup>
 * [`wait_defer`](#wait_defer) <sup>**static**</sup>
 * [`wait_defer_process_frame`](#wait_defer_process_frame) <sup>**static**</sup>
 * [`wait_defer_physics_frame`](#wait_defer_physics_frame) <sup>**static**</sup>
@@ -52,19 +57,19 @@
 * [`create_then`](#create_then) <sup>**static**</sup>
 * [`create_then_method`](#create_then_method) <sup>**static**</sup>
 * [`create_then_method_name`](#create_then_method_name) <sup>**static**</sup>
+* [`create_then_bound_method`](#create_then_bound_method) <sup>**static**</sup>
+* [`create_then_bound_method_name`](#create_then_bound_method_name) <sup>**static**</sup>
 * [`create_then_callback`](#create_then_callback) <sup>**static**</sup>
 * [`create_then_callback_name`](#create_then_callback_name) <sup>**static**</sup>
 * [`create_unwrap`](#create_unwrap) <sup>**static**</sup>
 * [`then`](#then)
 * [`then_method`](#then_method)
 * [`then_method_name`](#then_method_name)
+* [`then_bound_method`](#then_bound_method)
+* [`then_bound_method_name`](#then_bound_method_name)
 * [`then_callback`](#then_callback)
 * [`then_callback_name`](#then_callback_name)
 * [`unwrap`](#unwrap)
-
-**[正規化規則](#正規化規則)**
-
-**[デッドロックモニタによる監視](#デッドロックモニタによる監視)**
 
 <br />
 
@@ -120,7 +125,7 @@
 `Task` に変換します。
 
 > [!IMPORTANT]
-> `from_init` はルールに沿って正規化されます。詳しくは[正規化規則](#正規化規則)をご覧ください。
+> `from_init` はルールに沿って正規化されます。詳しくは[正規化規則](./正規化規則)をご覧ください。
 
 <br />
 
@@ -138,7 +143,7 @@
 > - <code>(result: Variant, cancel: [Cancel](./cancel-クラス)) -> Variant</code>
 
 > [!IMPORTANT]
-> この `Task` は[デッドロックモニタによる監視](#デッドロックモニタによる監視)の対象です。
+> この `Task` は[デッドロックモニタによる監視](./デッドロックモニタ)の対象です。
 
 <br />
 
@@ -157,6 +162,23 @@
 
 <br />
 
+### `from_bound_method`
+<sup><code>(method: Callable, method_args: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+メソッドに引数を束縛し `Task` に変換します。
+
+> [!IMPORTANT]
+> この `Task` は[デッドロックモニタによる監視](./デッドロックモニタ)の対象です。
+
+<br />
+
+### `from_bound_method_name`
+<sup><code>(object: Object, method_name: StringName, method_args: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+オブジェクトに定義されているメソッドに引数を束縛し `Task` 変換します。
+
+<br />
+
 ### `from_callback`
 <sup><code>(method: Callback, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
 
@@ -172,7 +194,7 @@
 > - <code>(resolve: Callable, reject: Callable, cancel: [Cancel](./cancel-クラス)) -> void</code>
 
 > [!IMPORTANT]
-> この `Task` は[デッドロックモニタによる監視](#デッドロックモニタによる監視)の対象です。
+> この `Task` は[デッドロックモニタによる監視](./デッドロックモニタ)の対象です。
 
 <br />
 
@@ -203,7 +225,7 @@
 > `signal_argc` にはシグナル引数の数を指定します。
 
 > [!IMPORTANT]
-> この `Task` は[デッドロックモニタによる監視](#デッドロックモニタによる監視)の対象です。
+> この `Task` は[デッドロックモニタによる監視](./デッドロックモニタ)の対象です。
 
 <br />
 
@@ -227,7 +249,7 @@
 > 条件に一致したシグナル引数を配列に格納したものがこの `Task` の結果となります。
 
 > [!IMPORTANT]
-> この `Task` は[デッドロックモニタによる監視](#デッドロックモニタによる監視)の対象です。
+> この `Task` は[デッドロックモニタによる監視](./デッドロックモニタ)の対象です。
 
 <br />
 
@@ -336,7 +358,17 @@
 > `from_inits` を配列に格納したものが結果となります。[`Awaitable`](./awaitable-クラス) はアンラップされます。
 
 > [!IMPORTANT]
-> <code>from_init**s**</code> はルールに沿って正規化されます。詳しくは[正規化規則](#正規化規則)をご覧ください。
+> <code>from_init**s**</code> はルールに沿って正規化されます。詳しくは[正規化規則](./正規化規則)をご覧ください。
+
+<br />
+
+### `all_count`
+<sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+全ての入力が完了もしくはキャンセルされるまで待機し完了した入力数を返す `Task` を作成します。
+
+> [!IMPORTANT]
+> <code>from_init**s**</code> はルールに沿って正規化されます。詳しくは[正規化規則](./正規化規則)をご覧ください。
 
 <br />
 
@@ -348,7 +380,7 @@
 > `from_inits` を配列に格納したものが結果となります。リテラルは `Task` にラップされます。
 
 > [!IMPORTANT]
-> <code>from_init**s**</code> はルールに沿って正規化されます。詳しくは[正規化規則](#正規化規則)をご覧ください。
+> <code>from_init**s**</code> はルールに沿って正規化されます。詳しくは[正規化規則](./正規化規則)をご覧ください。
 
 <br />
 
@@ -360,7 +392,17 @@
 > `from_inits` の内最初に完了したものが結果となります。[`Awaitable`](./awaitable-クラス) はアンラップされます。
 
 > [!IMPORTANT]
-> <code>from_init**s**</code> はルールに沿って正規化されます。詳しくは[正規化規則](#正規化規則)をご覧ください。
+> <code>from_init**s**</code> はルールに沿って正規化されます。詳しくは[正規化規則](./正規化規則)をご覧ください。
+
+<br />
+
+### `any_index`
+<sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+入力の内どれかひとつが完了するまで待機し完了した入力のインデックスを返す `Task` を作成します。
+
+> [!IMPORTANT]
+> <code>from_init**s**</code> はルールに沿って正規化されます。詳しくは[正規化規則](./正規化規則)をご覧ください。
 
 <br />
 
@@ -372,7 +414,14 @@
 > `from_inits` の内最初に完了もしくはキャンセルされたものが結果となります。リテラルは `Task` にラップされます。
 
 > [!IMPORTANT]
-> <code>from_init**s**</code> はルールに沿って正規化されます。詳しくは[正規化規則](#正規化規則)をご覧ください。
+> <code>from_init**s**</code> はルールに沿って正規化されます。詳しくは[正規化規則](./正規化規則)をご覧ください。
+
+<br />
+
+### `load`
+<sup><code>(resource_path: String, resource_type: String, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+リソースを読み込む `Task` を作成します。
 
 <br />
 
@@ -481,6 +530,20 @@
 
 <br />
 
+### `create_then_bound_method`
+<sup><code>(prev: [Awaitable](./awaitable-クラス), method: Callable, method_args: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+引数を束縛したメソッドで結果を受け取り継続させる `Task` を作成します。
+
+<br />
+
+### `create_then_bound_method_name`
+<sup><code>(prev: [Awaitable](./awaitable-クラス), object: Object, method_name: StringName, method_args: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+オブジェクトに定義されている引数を束縛したメソッドで結果を受け取り継続させる `Task` を作成します。
+
+<br />
+
 ### `create_then_callback`
 <sup><code>(prev: [Awaitable](./awaitable-クラス), method: Callable, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
 
@@ -508,7 +571,7 @@
 この `Task` の完了後、結果を受け取り継続させる `Task` を作成します。
 
 > [!IMPORTANT]
-> <code>then_init</code> はルールに沿って正規化されます。詳しくは[正規化規則](#正規化規則)をご覧ください。
+> <code>then_init</code> はルールに沿って正規化されます。詳しくは[正規化規則](./正規化規則)をご覧ください。
 
 <br />
 
@@ -526,7 +589,7 @@
 > - <code>(result: Variant, cancel: [Cancel](./cancel-クラス)) -> Variant</code>
 
 > [!IMPORTANT]
-> この `Task` は[デッドロックモニタによる監視](#デッドロックモニタによる監視)の対象です。
+> この `Task` は[デッドロックモニタによる監視](./デッドロックモニタ)の対象です。
 
 <br />
 
@@ -545,6 +608,23 @@
 
 <br />
 
+### `then_bound_method`
+<sup><code>(method: Callable, method_args: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup>
+
+この `Task` の完了後、引数を束縛したメソッドで結果を受け取り継続させる `Task` を作成します。
+
+> [!IMPORTANT]
+> この `Task` は[デッドロックモニタによる監視](./デッドロックモニタ)の対象です。
+
+<br />
+
+### `then_bound_method_name`
+<sup><code>(object: Object, method_name: StringName, method_args: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup>
+
+この `Task` の完了後、オブジェクトに定義されている引数を束縛したメソッドで結果を受け取り継続させる `Task` を作成します。
+
+<br />
+
 ### `then_callback`
 <sup><code>(method: Callback, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup>
 
@@ -560,7 +640,7 @@
 > - <code>(result: Variant, resolve: Callable, reject: Callable, cancel: [Cancel](./cancel-クラス)) -> void</code>
 
 > [!IMPORTANT]
-> この `Task` は[デッドロックモニタによる監視](#デッドロックモニタによる監視)の対象です。
+> この `Task` は[デッドロックモニタによる監視](./デッドロックモニタ)の対象です。
 
 <br />
 
@@ -586,96 +666,3 @@
 この `Task` をアンラップします。
 
 <br />
-
-## 正規化規則
-
-`Task` に定義されるいくつかのメソッドが受け取る `_init` もしくは <code>_init**s**</code> で終わる名前の引数は、自動的に `Task` への変換が行われます。
-
-<br />
-
-### `from_init` および <code>from_init**s**</code>
-
-<code>from_init**s**</code> は各要素を `from_init` として正規化します。以下のメソッドの第一引数に適用される規則です。
-
-* [`from`](#from)
-* [`all`](#all)
-* [`all_settled`](#all_settled)
-* [`any`](#any)
-* [`race`](#race)
-
-型により所定のメソッドへディスパッチされ [`Awaitable`](./awaitable-クラス) に正規化されます。
-
-#### `from_init` が配列の場合
-
-要素数、およびそれぞれの型の組み合わせによりディスパッチ先が変化します。
- 
-| 優先度 | `from_init[0]` 型 | `from_init[1]` 型 | `from_init[2]` 型 | ディスパッチ先 | 補足 |
-| --- | --- | --- | --- | --- | --- |
-| 1 | `Object` | `String` もしくは `StringName` | `int` | [`from_signal_name`](#from_signal_name) | - |
-| 2 | `Object` | `String` もしくは `StringName` | `Array` | [`from_conditional_signal_name`](#from_conditional_signal_name) | - |
-| 3 | `Object` | `String` もしくは `StringName` | - | [`from_method_name`](#from_method_name) | メソッドが定義されている場合のみ |
-| 4 | `Object` | `String` もしくは `StringName` | - | [`from_signal_name`](#from_signal_name) | シグナルが定義されている場合のみ |
-| 5 | `Signal` | `int` | - | [`from_signal`](#from_signal) | - |
-| 6 | `Signal` | `Array` | - | [`from_conditional_signal`](#from_conditional_signal) | - |
-| 7 | [`Awaitable`](#awaitable-クラス) | - | - | `return` | - |
-| 8 | `Object` | - | - | [`from_method_name`](#from_method_name) | `wait` メソッドが定義されている場合のみ |
-| 9 | `Object` | - | - | [`from_signal_name`](#from_signal_name) | `completed` シグナルが定義されている場合のみ、`signal_argc` は 0 |
-| 10 | `Callable` | - | - | [`from_method`](#from_method) | - |
-| 11 | `Signal` | - | - | [`from_signal`](#from_method) | `signal_argc` は 0 |
-
-#### `from_init` が配列以外の場合
-
-型によりディスパッチ先が変化します。
-
-| 優先度 | 型 | ディスパッチ先 | 補足 |
-| --- | --- | --- | --- |
-| 12 | [`Awaitable`](#awaitable-クラス) | `return` | - |
-| 13 | `Object` | [`from_method_name`](#from_method_name) | `wait` メソッドが定義されている場合のみ |
-| 14 | `Object` | [`from_signal_name`](#from_signal_name) | `completed` シグナルが定義されている場合のみ、`signal_argc` は 0 |
-| 15 | `Callable` | [`from_method`](#from_method) | - |
-| 16 | `Signal` | [`from_signal`](#from_method) | `signal_argc` は 0 |
-| 17 | * | [`completed`](#completed) | キャンセルが要求されていない場合のみ |
-
-<br />
-
-### `then_init`
-
-以下のメソッドの引数に適用される規則です。
-
-* [`create_then`](#create_then)
-* [`then`](#then)
-
-型により所定のメソッドへディスパッチされ [`Awaitable`](./awaitable-クラス) に正規化されます。
-
-#### `then_init` が配列の場合
-
-要素数、およびそれぞれの型の組み合わせによりディスパッチ先が変化します。
-
-| 優先度 | `then_init[0]` 型 | `then_init[1]` 型 | ディスパッチ先 | 補足 |
-| --- | --- | --- | --- | --- |
-| 1 | `Object` | `String` もしくは `StringName` | [`create_then_method_name`](#create_then_method_name) | メソッドが定義されている場合のみ |
-| 2 | `Object` | - | [`create_then_method_name`](#create_then_method_name) | `wait` メソッドが定義されている場合のみ |
-| 3 | `Callable` | - | [`create_then_method`](#create_then_method) | - |
-
-#### `then_init` が配列以外の場合
-
-型によりディスパッチ先が変化します。
-
-| 優先度 | 型 | ディスパッチ先 | 補足 |
-| --- | --- | --- | --- |
-| 4 | [`Awaitable`](#awaitable-クラス) | `XDUT_ThenTask.new` (内部) | - |
-| 5 | `Object` | [`create_then_method_name`](#create_then_method_name) | `wait` メソッドが定義されている場合のみ |
-| 6 | `Callable` | [`create_then_method`](#create_then_method) | - |
-| 7 | * | `XDUT_ThenTask.new` (内部) | キャンセルが要求されていない場合のみ |
-
-<br />
-
-## デッドロックモニタによる監視
-
-プロジェクト設定でデッドロックモニタ (`xdut/task/deadlock_monitor/enabled`) が有効になっている場合、<br />
-`_name` で終わるメソッドを除き、作成された `Task` は、`Callable` や `Signal` が無効になったとき<br />
-その `Task` がまだ完了していなければ自動的にキャンセルされます。
-
-> [!NOTE]
-> 対象となる `Task` はアイドル時に XDUT Task により監視されますが<br />
-> 完了していない場合、その監視は次のルートプロセスフレームに持ち越されます。
