@@ -16,6 +16,7 @@
 * [`completed`](#completed) <sup>**static**</sup>
 * [`canceled`](#canceled) <sup>**static**</sup>
 * [`never`](#never) <sup>**static**</sup>
+* [`from_v`](#from_v) <sup>**static**</sup>
 * [`from`](#from) <sup>**static**</sup>
 * [`from_method`](#from_method) <sup>**static**</sup>
 * [`from_method_name`](#from_method_name) <sup>**static**</sup>
@@ -35,11 +36,17 @@
 * [`delay`](#delay) <sup>**static**</sup>
 * [`delay_msec`](#delay_msec) <sup>**static**</sup>
 * [`delay_usec`](#delay_usec) <sup>**static**</sup>
+* [`all_v`](#all_v) <sup>**static**</sup>
 * [`all`](#all) <sup>**static**</sup>
+* [`all_count_v`](#all_count_v) <sup>**static**</sup>
 * [`all_count`](#all_count) <sup>**static**</sup>
+* [`all_settled_v`](#all_settled_v) <sup>**static**</sup>
 * [`all_settled`](#all_settled) <sup>**static**</sup>
+* [`any_v`](#any_v) <sup>**static**</sup>
 * [`any`](#any) <sup>**static**</sup>
+* [`any_index_v`](#any_index_v) <sup>**static**</sup>
 * [`any_index`](#any_index) <sup>**static**</sup>
+* [`race_v`](#race_v) <sup>**static**</sup>
 * [`race`](#race) <sup>**static**</sup>
 * [`load`](#load) <sup>**static**</sup>
 * [`wait_defer`](#wait_defer) <sup>**static**</sup>
@@ -50,10 +57,15 @@
 * [`wait_delay`](#wait_delay) <sup>**static**</sup>
 * [`wait_delay_msec`](#wait_delay_msec) <sup>**static**</sup>
 * [`wait_delay_usec`](#wait_delay_usec) <sup>**static**</sup>
+* [`wait_all_v`](#wait_all_v) <sup>**static**</sup>
 * [`wait_all`](#wait_all) <sup>**static**</sup>
+* [`wait_all_settled_v`](#wait_all_settled_v) <sup>**static**</sup>
 * [`wait_all_settled`](#wait_all_settled) <sup>**static**</sup>
+* [`wait_any_v`](#wait_any_v) <sup>**static**</sup>
 * [`wait_any`](#wait_any) <sup>**static**</sup>
+* [`wait_race_v`](#wait_race_v) <sup>**static**</sup>
 * [`wait_race`](#wait_race) <sup>**static**</sup>
+* [`create_then_v`](#create_then_v) <sup>**static**</sup>
 * [`create_then`](#create_then) <sup>**static**</sup>
 * [`create_then_method`](#create_then_method) <sup>**static**</sup>
 * [`create_then_method_name`](#create_then_method_name) <sup>**static**</sup>
@@ -62,6 +74,7 @@
 * [`create_then_callback`](#create_then_callback) <sup>**static**</sup>
 * [`create_then_callback_name`](#create_then_callback_name) <sup>**static**</sup>
 * [`create_unwrap`](#create_unwrap) <sup>**static**</sup>
+* [`then_v`](#then_v)
 * [`then`](#then)
 * [`then_method`](#then_method)
 * [`then_method_name`](#then_method_name)
@@ -119,8 +132,11 @@
 
 <br />
 
-### `from`
+### `from_v`
 <sup><code>(from_init: Variant, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+### `from`
+<sup><code>(...from_init: Array) -> Task`</code></sup> <sup>**static**</sup>
 
 `Task` に変換します。
 
@@ -350,8 +366,11 @@
 
 <br />
 
-### `all`
+### `all_v`
 <sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+### `all`
+<sup><code>(...from_inits: Array) -> Task`</code></sup> <sup>**static**</sup>
 
 全ての入力が完了するまで待機する `Task` を作成します。
 
@@ -362,8 +381,11 @@
 
 <br />
 
-### `all_count`
+### `all_count_v`
 <sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+### `all_count`
+<sup><code>(...from_inits: Array) -> Task`</code></sup> <sup>**static**</sup>
 
 全ての入力が完了もしくはキャンセルされるまで待機し完了した入力数を返す `Task` を作成します。
 
@@ -372,8 +394,11 @@
 
 <br />
 
-### `all_settled`
+### `all_settled_v`
 <sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+### `all_settled`
+<sup><code>(...from_inits: Array) -> Task`</code></sup> <sup>**static**</sup>
 
 全ての入力が完了もしくはキャンセルされるまで待機する `Task` を作成します。
 
@@ -384,8 +409,11 @@
 
 <br />
 
-### `any`
+### `any_v`
 <sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+### `any`
+<sup><code>(...from_inits: Array) -> Task`</code></sup> <sup>**static**</sup>
 
 入力の内どれかひとつが完了するまで待機する `Task` を作成します。
 
@@ -396,8 +424,11 @@
 
 <br />
 
-### `any_index`
+### `any_index_v`
 <sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+### `any_index`
+<sup><code>(...from_inits: Array) -> Task`</code></sup> <sup>**static**</sup>
 
 入力の内どれかひとつが完了するまで待機し完了した入力のインデックスを返す `Task` を作成します。
 
@@ -406,8 +437,11 @@
 
 <br />
 
-### `race`
+### `race_v`
 <sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+### `race`
+<sup><code>(...from_inits: Array) -> Task`</code></sup> <sup>**static**</sup>
 
 入力の内どれかひとつが完了もしくはキャンセルされるまで待機する `Task` を作成します。
 
@@ -481,36 +515,51 @@
 
 <br />
 
-### `wait_all`
+### `wait_all_v`
 <sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Variant`</code></sup> <sup>**static**</sup>
+
+### `wait_all`
+<sup><code>(...from_inits: Array) -> Variant`</code></sup> <sup>**static**</sup>
 
 全ての入力が完了するまで待機します。
 
 <br />
 
-### `wait_all_settled`
+### `wait_all_settled_v`
 <sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Variant`</code></sup> <sup>**static**</sup>
+
+### `wait_all_settled`
+<sup><code>(...from_inits: Array) -> Variant`</code></sup> <sup>**static**</sup>
 
 全ての入力が完了もしくはキャンセルされるまで待機します。
 
 <br />
 
-### `wait_any`
+### `wait_any_v`
 <sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Variant`</code></sup> <sup>**static**</sup>
+
+### `wait_any`
+<sup><code>(...from_inits: Array) -> Variant`</code></sup> <sup>**static**</sup>
 
 入力の内どれかひとつが完了するまで待機します。
 
 <br />
 
-### `wait_race`
+### `wait_race_v`
 <sup><code>(from_inits: Array, cancel: [Cancel](./cancel-クラス) = null) -> Variant`</code></sup> <sup>**static**</sup>
+
+### `wait_race`
+<sup><code>(...from_inits: Array) -> Variant`</code></sup> <sup>**static**</sup>
 
 入力の内どれかひとつが完了もしくはキャンセルされるまで待機します。
 
 <br />
 
-### `create_then`
+### `create_then_v`
 <sup><code>(prev: [Awaitable](./awaitable-クラス), then_init: Array, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup> <sup>**static**</sup>
+
+### `create_then`
+<sup><code>(prev: [Awaitable](./awaitable-クラス), ...then_init: Array) -> Task`</code></sup> <sup>**static**</sup>
 
 結果を受け取り継続させる `Task` を作成します。
 
@@ -565,8 +614,11 @@
 
 <br />
 
-### `then`
+### `then_v`
 <sup><code>(then_init: Variant, cancel: [Cancel](./cancel-クラス) = null) -> Task`</code></sup>
+
+### `then`
+<sup><code>(...then_init: Variant) -> Task`</code></sup>
 
 この `Task` の完了後、結果を受け取り継続させる `Task` を作成します。
 
